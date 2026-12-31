@@ -2,6 +2,9 @@ package net.hyper_pigeon.enchanted_mobs.mob_enchantment;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.hyper_pigeon.enchanted_mobs.EnchantedMobs;
+import net.hyper_pigeon.enchanted_mobs.mob_enchantment.effect.MobEnchantmentEffect;
+import net.hyper_pigeon.enchanted_mobs.registries.EnchantedMobsEffectTypes;
 import net.hyper_pigeon.enchanted_mobs.registries.EnchantedMobsRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -15,11 +18,14 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EntityType;
 
-public record MobEnchantment(Component description, int weight, HolderSet<EntityType<?>> supportedEntities) {
+import java.util.List;
+
+public record MobEnchantment(Component description, int weight, HolderSet<EntityType<?>> supportedEntities, List<MobEnchantmentEffect> effects) {
     public static final Codec<MobEnchantment> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ComponentSerialization.CODEC.fieldOf("description").forGetter(MobEnchantment::description),
             ExtraCodecs.POSITIVE_INT.fieldOf("weight").forGetter(MobEnchantment::weight),
-            RegistryCodecs.holderSet(Registries.ENTITY_TYPE).fieldOf("supported_entities").forGetter(MobEnchantment::supportedEntities)
+            RegistryCodecs.holderSet(Registries.ENTITY_TYPE).fieldOf("supported_entities").forGetter(MobEnchantment::supportedEntities),
+            EnchantedMobsEffectTypes.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(MobEnchantment::effects)
     ).apply(instance, MobEnchantment::new));
 
     public static final Codec<Holder<MobEnchantment>> CODEC = RegistryCodecs.holder(EnchantedMobsRegistries.MOB_ENCHANTMENT_REGISTRY);
