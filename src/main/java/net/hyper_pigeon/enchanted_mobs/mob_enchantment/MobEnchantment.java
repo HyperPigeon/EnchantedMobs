@@ -1,0 +1,29 @@
+package net.hyper_pigeon.enchanted_mobs.mob_enchantment;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.hyper_pigeon.enchanted_mobs.registries.EnchantedMobsRegistries;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.entity.EntityType;
+
+public record MobEnchantment(Component description, int weight, HolderSet<EntityType<?>> supportedEntities) {
+    public static final Codec<MobEnchantment> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            ComponentSerialization.CODEC.fieldOf("description").forGetter(MobEnchantment::description),
+            ExtraCodecs.POSITIVE_INT.fieldOf("weight").forGetter(MobEnchantment::weight),
+            RegistryCodecs.holderSet(Registries.ENTITY_TYPE).fieldOf("supported_entities").forGetter(MobEnchantment::supportedEntities)
+    ).apply(instance, MobEnchantment::new));
+
+    public static final Codec<Holder<MobEnchantment>> CODEC = RegistryCodecs.holder(EnchantedMobsRegistries.MOB_ENCHANTMENT_REGISTRY);
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, Holder<MobEnchantment>> STREAM_CODEC =
+            ByteBufCodecs.holderRegistry(EnchantedMobsRegistries.MOB_ENCHANTMENT_REGISTRY);
+}
