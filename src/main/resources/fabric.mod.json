@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "enchanted_mobs",
+  "version": "${version}",
+  "name": "enchanted_mobs",
+  "description": "A Fabric mod made for Modfest Side Quest that adds enchanted mobs and the Enchanter's Tome from MCD.",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/enchanted_mobs/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "net.hyper_pigeon.enchanted_mobs.client.EnchantedMobsDataGenerator"
+    ],
+    "client": [
+      "net.hyper_pigeon.enchanted_mobs.client.EnchantedMobsClient"
+    ],
+    "main": [
+      "net.hyper_pigeon.enchanted_mobs.EnchantedMobs"
+    ]
+  },
+  "mixins": [
+    "enchanted_mobs.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
