@@ -3,6 +3,7 @@ package net.hyper_pigeon.enchanted_mobs;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.hyper_pigeon.enchanted_mobs.config.EnchantedMobsConfig;
+import net.hyper_pigeon.enchanted_mobs.registries.EnchantedMobsDataAttachment;
 import net.hyper_pigeon.enchanted_mobs.registries.EnchantedMobsEffectTypes;
 import net.hyper_pigeon.enchanted_mobs.registries.EnchantedMobsRegistries;
 import net.minecraft.resources.Identifier;
@@ -26,8 +27,9 @@ public class EnchantedMobs implements ModInitializer {
     public void onInitialize() {
         EnchantedMobsRegistries.initialize();
         EnchantedMobsEffectTypes.init();
+        EnchantedMobsDataAttachment.init();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-            System.out.println("Mob Enchant Count: " + server.registryAccess().lookup(EnchantedMobsRegistries.MOB_ENCHANTMENT_REGISTRY).stream().count());
+            System.out.println("Mob Enchant Count: " + server.registryAccess().lookupOrThrow(EnchantedMobsRegistries.MOB_ENCHANTMENT_KEY).size());
         });
     }
 }

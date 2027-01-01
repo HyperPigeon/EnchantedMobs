@@ -11,10 +11,11 @@ public class EnchantedMobsDataGenerator implements DataGeneratorEntrypoint {
     @Override
     public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
         FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
+        pack.addProvider(MobsEnchantmentsProvider::new);
     }
 
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
-        registryBuilder.add(EnchantedMobsRegistries.MOB_ENCHANTMENT_REGISTRY, MobEnchantments::bootstrap);
+        registryBuilder.add(EnchantedMobsRegistries.MOB_ENCHANTMENT_KEY, MobEnchantments::bootstrap);
     }
 }

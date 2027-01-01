@@ -2,7 +2,6 @@ package net.hyper_pigeon.enchanted_mobs.mob_enchantment;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.hyper_pigeon.enchanted_mobs.EnchantedMobs;
 import net.hyper_pigeon.enchanted_mobs.mob_enchantment.effect.MobEnchantmentEffect;
 import net.hyper_pigeon.enchanted_mobs.registries.EnchantedMobsEffectTypes;
 import net.hyper_pigeon.enchanted_mobs.registries.EnchantedMobsRegistries;
@@ -28,8 +27,8 @@ public record MobEnchantment(Component description, int weight, HolderSet<Entity
             EnchantedMobsEffectTypes.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(MobEnchantment::effects)
     ).apply(instance, MobEnchantment::new));
 
-    public static final Codec<Holder<MobEnchantment>> CODEC = RegistryCodecs.holder(EnchantedMobsRegistries.MOB_ENCHANTMENT_REGISTRY);
+    public static final Codec<Holder<MobEnchantment>> CODEC = RegistryCodecs.holder(EnchantedMobsRegistries.MOB_ENCHANTMENT_KEY);
 
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<MobEnchantment>> STREAM_CODEC =
-            ByteBufCodecs.holderRegistry(EnchantedMobsRegistries.MOB_ENCHANTMENT_REGISTRY);
+            ByteBufCodecs.holderRegistry(EnchantedMobsRegistries.MOB_ENCHANTMENT_KEY);
 }

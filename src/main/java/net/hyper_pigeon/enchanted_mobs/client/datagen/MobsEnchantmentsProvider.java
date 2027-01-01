@@ -14,7 +14,7 @@ public class MobsEnchantmentsProvider extends FabricDynamicRegistryProvider {
 
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
-        entries.addAll(registries.lookupOrThrow(EnchantedMobsRegistries.MOB_ENCHANTMENT_REGISTRY));
+        entries.addAll(registries.lookupOrThrow(EnchantedMobsRegistries.MOB_ENCHANTMENT_KEY));
     }
 
     @Override

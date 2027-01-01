@@ -4,9 +4,10 @@
   "package": "net.hyper_pigeon.enchanted_mobs.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "MobMixin"
   ],
   "client": [
-    "LivingEntityRendererMixin"
+    "client.LivingEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

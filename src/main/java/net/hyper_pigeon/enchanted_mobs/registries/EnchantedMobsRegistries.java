@@ -10,16 +10,16 @@ import net.minecraft.resources.ResourceKey;
 
 public class EnchantedMobsRegistries {
 
-    public static final ResourceKey<Registry<MobEnchantment>> MOB_ENCHANTMENT_REGISTRY =
-            ResourceKey.createRegistryKey(EnchantedMobs.id("mob_enchantment_registry"));
+    public static final ResourceKey<Registry<MobEnchantment>> MOB_ENCHANTMENT_KEY =
+            ResourceKey.createRegistryKey(EnchantedMobs.id("mob_enchantment"));
 
-    public static final ResourceKey<Registry<MobEnchantmentEffectType<?>>> MOB_ENCHANTMENT_EFFECT_TYPE =
+    public static final ResourceKey<Registry<MobEnchantmentEffectType<?>>> MOB_ENCHANTMENT_EFFECT_TYPE_KEY =
             ResourceKey.createRegistryKey(EnchantedMobs.id("mob_enchantment_effect_type"));
 
     public static final Registry<MobEnchantmentEffectType<?>> MOB_ENCHANTMENT_EFFECT_TYPE_REGISTRY =
-            FabricRegistryBuilder.create(MOB_ENCHANTMENT_EFFECT_TYPE).buildAndRegister();
+            FabricRegistryBuilder.create(MOB_ENCHANTMENT_EFFECT_TYPE_KEY).buildAndRegister();
 
     public static void initialize() {
-        DynamicRegistries.registerSynced(MOB_ENCHANTMENT_REGISTRY, MobEnchantment.DIRECT_CODEC);
+        DynamicRegistries.registerSynced(MOB_ENCHANTMENT_KEY, MobEnchantment.DIRECT_CODEC);
     }
 }

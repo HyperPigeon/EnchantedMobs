@@ -1,4 +1,4 @@
-package net.hyper_pigeon.enchanted_mobs.mixin;
+package net.hyper_pigeon.enchanted_mobs.mixin.client;
 
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
