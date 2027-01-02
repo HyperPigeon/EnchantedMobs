@@ -1,7 +1,0 @@
-{
-  "description": {
-    "translate": "mob_enchantment.enchantedmobs.quick"
-  },
-  "weight": 10,
-  "supported_entities": "#enchantedmobs:can_be_enchanted"
-}

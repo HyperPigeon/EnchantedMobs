@@ -16,7 +16,7 @@ public class MobEnchantmentDispatcher {
             return;
         }
 
-        Holder<MobEnchantment> quick = mob.registryAccess().lookupOrThrow(EnchantedMobsRegistries.MOB_ENCHANTMENT_KEY).get(MobEnchantments.QUICK).get();
+        Holder<MobEnchantment> quick = mob.registryAccess().lookupOrThrow(EnchantedMobsRegistries.MOB_ENCHANTMENT_KEY).get(MobEnchantments.BURNING).get();
         MobEnchantmentHelper.add(mob, quick, MobEnchantmentInstance.Source.SPAWN);
     }
 }
